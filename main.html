@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SamCinema — OTT Streaming &amp; Discovery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <nav>
+            <div class="logo"><a href="main.html"><h1>SAMCINEMA</h1></a></div>
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="Movies.html">Movies</a></li>
+                <li><a href="Series.html">Series</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><input type="text" placeholder="I'm looking for..?"></li>
+                <li><a href="sign_in.html">Sign In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="bigimage">
+            <img id="hero-img" src="./web images/stranger-things.jpg" alt="SamCinema Spotlight">
+            <div class="hero-content">
+                <span class="hero-kicker" id="hero-kicker">Members-Only OTT</span>
+                <h1 id="hero-title">Unlimited Movies, Series &amp; Trailers</h1>
+                <p id="hero-desc">Sign in or join SamCinema for free (including Continue with Google) to browse trending movies, TV shows, cast, official trailers, and legal streaming providers.</p>
+                <div class="hero-actions" id="hero-actions">
+                    <a href="sign_in.html" class="hero-btn">Sign In</a>
+                    <a href="create new acount.html" class="hero-btn hero-btn-secondary">Join Free</a>
+                </div>
+            </div>
+        </section>
+
+        <div id="home-catalog-sections" hidden>
+        <section id="continue-watching-section" hidden>
+            <div class="section-header">
+                <h2>Continue Watching</h2>
+                <a href="continue-watching.html" class="section-link">View All &rarr;</a>
+            </div>
+            <div class="ott-row" id="continue-watching-row"></div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>Trending Movies</h2>
+                <a href="Movies.html" class="section-link">Explore Movies &rarr;</a>
+            </div>
+            <div class="ott-row" id="trending-movies-row"></div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>Popular Movies</h2>
+                <a href="Movies.html" class="section-link">See All &rarr;</a>
+            </div>
+            <div class="ott-row" id="popular-movies-row"></div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>Popular TV Shows</h2>
+                <a href="Series.html" class="section-link">Explore Series &rarr;</a>
+            </div>
+            <div class="ott-row" id="popular-tv-row"></div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>Top-Rated Movies</h2>
+            </div>
+            <div class="ott-row" id="top-rated-movies-row"></div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>Recently Released</h2>
+            </div>
+            <div class="ott-row" id="now-playing-row"></div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>Upcoming Titles</h2>
+            </div>
+            <div class="ott-row" id="upcoming-row"></div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>Browse by Genre</h2>
+            </div>
+            <div class="filter-bar" id="home-genre-chips"></div>
+            <div class="ott-row" id="genre-movies-row"></div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>Recommended for You</h2>
+            </div>
+            <div class="ott-row" id="recommended-row"></div>
+        </section>
+        </div>
+
+        <section class="about">
+            <h1>About SamCinema</h1>
+            <p>SamCinema is a modern digital entertainment platform created for movie lovers who want easy access to real metadata, legal streaming availability, trailers, and authorized HD playback.</p>
+            <div class="features">
+                <div class="feature-item">
+                    <h3>Authorized HLS Streaming</h3>
+                    <p>Protected playback via Cloudflare Stream with Video.js adaptive HLS streaming and resume support.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Where to Watch</h3>
+                    <p>Check subscription, rental, and purchase availability across India and global streaming providers.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Personalized Watchlist</h3>
+                    <p>Track favorites, continue watching across episodes, and get recommendations tailored to your taste.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <h2>Never Miss an Update!</h2>
+            <p>Subscribe to our newsletter to get the latest movie releases and exclusive content.</p>
+            <form>
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SamCinema</h3>
+                <p>Your favorite destination for movies and series. Discover, track, and stream anytime.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="main.html">Home</a></li>
+                    <li><a href="Movies.html">Movies</a></li>
+                    <li><a href="Series.html">Series</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="watchlist.html">Watchlist</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Account &amp; Support</h3>
+                <ul>
+                    <li><a href="sign_in.html">Sign In</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="continue-watching.html">Continue Watching</a></li>
+                    <li><a href="admin.html">Admin Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SamCinema | Designed by Sanyam</p>
+        </div>
+    </footer>
+
+    <script src="public/js/api.js"></script>
+    <script src="public/js/ui.js"></script>
+    <script src="public/js/pages/home.js"></script>
+</body>
+</html>

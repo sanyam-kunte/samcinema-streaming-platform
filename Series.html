@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV Series — SamCinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-media-type="tv">
+    <header class="header">
+        <nav>
+            <div class="logo"><a href="main.html"><h1>SAMCINEMA</h1></a></div>
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="Movies.html">Movies</a></li>
+                <li><a href="Series.html">Series</a></li>
+                <li><input type="text" placeholder="I'm looking for..?"></li>
+                <li><a href="sign_in.html">Sign In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="browse-auth-gate"></div>
+        <div id="browse-content" hidden>
+        <div class="controls-toolbar">
+            <div class="category-tabs" id="category-tabs">
+                <button type="button" class="tab-btn active" data-category="popular">Popular</button>
+                <button type="button" class="tab-btn" data-category="trending">Trending</button>
+                <button type="button" class="tab-btn" data-category="top-rated">Top Rated</button>
+                <button type="button" class="tab-btn" data-category="on-the-air">On The Air</button>
+                <button type="button" class="tab-btn" data-category="airing-today">Airing Today</button>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <select id="year-filter" class="select-input" aria-label="Filter by first air year"></select>
+                <select id="sort-filter" class="select-input" aria-label="Sort TV series">
+                    <option value="popularity.desc">Most Popular</option>
+                    <option value="vote_average.desc">Highest Rated</option>
+                    <option value="first_air_date.desc">Newest Series</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="filter-bar" aria-label="TV series genre filters"></div>
+
+        <h2>Explore TV Series</h2>
+        <div class="movie-box"></div>
+
+        <div class="pagination-bar">
+            <button type="button" class="btn btn-secondary" id="prev-page">&larr; Previous</button>
+            <span id="page-info" style="color:var(--text-secondary);font-size:14px;">Page 1 of 1</span>
+            <button type="button" class="btn btn-secondary" id="next-page">Next &rarr;</button>
+        </div>
+        </div>
+
+        <section class="newsletter">
+            <h2>Never Miss an Update!</h2>
+            <p>Subscribe to our newsletter to get the latest movie releases and exclusive content.</p>
+            <form>
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SamCinema</h3>
+                <p>Your favorite destination for movies and series. Stream anytime, anywhere.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="main.html">Home</a></li>
+                    <li><a href="Movies.html">Movies</a></li>
+                    <li><a href="Series.html">Series</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="watchlist.html">Watchlist</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@samcinema.com</p>
+                <p>Phone: +91 7588544510</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SamCinema | Designed by Sanyam</p>
+        </div>
+    </footer>
+
+    <script src="public/js/api.js"></script>
+    <script src="public/js/ui.js"></script>
+    <script src="public/js/pages/browse.js"></script>
+</body>
+</html>

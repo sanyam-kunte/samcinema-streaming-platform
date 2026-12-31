@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continue Watching &amp; History — SamCinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <nav>
+            <div class="logo"><a href="main.html"><h1>SAMCINEMA</h1></a></div>
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="Movies.html">Movies</a></li>
+                <li><a href="Series.html">Series</a></li>
+                <li><input type="text" placeholder="I'm looking for..?"></li>
+                <li><a href="sign_in.html">Sign In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section style="margin-bottom:40px;">
+            <h2 style="margin-left:0;">Continue Watching</h2>
+            <div id="cw-list-container"></div>
+        </section>
+
+        <section>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                <h2 style="margin-left:0;">Recently Watched History</h2>
+                <button type="button" id="clear-history-btn" class="btn btn-danger" hidden>Clear History</button>
+            </div>
+            <div id="history-list-container"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SamCinema</h3>
+                <p>Your favorite destination for movies and series. Stream anytime, anywhere.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="main.html">Home</a></li>
+                    <li><a href="Movies.html">Movies</a></li>
+                    <li><a href="Series.html">Series</a></li>
+                    <li><a href="watchlist.html">Watchlist</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@samcinema.com</p>
+                <p>Phone: +91 7588544510</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SamCinema | Designed by Sanyam</p>
+        </div>
+    </footer>
+
+    <script src="public/js/api.js"></script>
+    <script src="public/js/ui.js"></script>
+    <script src="public/js/pages/continue-watching.js"></script>
+</body>
+</html>

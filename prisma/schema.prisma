@@ -1,0 +1,243 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String             @id @default(cuid())
+  email        String             @unique
+  username     String             @unique
+  passwordHash String?
+  googleId     String?            @unique
+  authProvider String             @default("local")
+  role         String             @default("USER")
+  displayName  String?
+  bio          String?
+  avatarUrl    String?
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  watchlist    WatchlistItem[]
+  favorites    Favorite[]
+  watchHistory WatchHistory[]
+  progress     PlaybackProgress[]
+  preferences  UserPreference?
+}
+
+model UserPreference {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  favoriteGenres String[]
+  language       String   @default("en")
+  country        String   @default("IN")
+  autoplayNext   Boolean  @default(true)
+}
+
+model Movie {
+  id           String             @id @default(cuid())
+  tmdbId       Int                @unique
+  title        String
+  tagline      String?
+  overview     String
+  posterPath   String?
+  backdropPath String?
+  releaseDate  String?
+  runtime      Int?
+  voteAverage  Float?
+  status       String?
+  genres       String[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  videoAssets  VideoAsset[]
+  watchlist    WatchlistItem[]
+  favorites    Favorite[]
+  watchHistory WatchHistory[]
+  progress     PlaybackProgress[]
+
+  @@index([title])
+}
+
+model TVShow {
+  id               String             @id @default(cuid())
+  tmdbId           Int                @unique
+  name             String
+  tagline          String?
+  overview         String
+  posterPath       String?
+  backdropPath     String?
+  firstAirDate     String?
+  voteAverage      Float?
+  status           String?
+  numberOfSeasons  Int?
+  numberOfEpisodes Int?
+  genres           String[]
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  seasons          Season[]
+  videoAssets      VideoAsset[]
+  watchlist        WatchlistItem[]
+  favorites        Favorite[]
+  watchHistory     WatchHistory[]
+  progress         PlaybackProgress[]
+
+  @@index([name])
+}
+
+model Season {
+  id         String    @id @default(cuid())
+  tmdbId     Int?
+  number     Int
+  name       String
+  overview   String?
+  posterPath String?
+  airDate    String?
+  tvShowId   String
+  tvShow     TVShow    @relation(fields: [tvShowId], references: [id], onDelete: Cascade)
+  episodes   Episode[]
+
+  @@unique([tvShowId, number])
+}
+
+model Episode {
+  id           String             @id @default(cuid())
+  tmdbId       Int?
+  number       Int
+  name         String
+  overview     String?
+  stillPath    String?
+  airDate      String?
+  runtime      Int?
+  seasonId     String
+  season       Season             @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  videoAssets  VideoAsset[]
+  progress     PlaybackProgress[]
+  watchHistory WatchHistory[]
+
+  @@unique([seasonId, number])
+}
+
+model VideoAsset {
+  id                String   @id @default(cuid())
+  cfVideoId         String   @unique
+  title             String
+  assetType         String   @default("movie")
+  status            String   @default("processing")
+  duration          Int?
+  requireSignedUrls Boolean  @default(true)
+  playbackReady     Boolean  @default(false)
+  thumbnailUrl      String?
+  hlsUrl            String?
+  subtitles         Json?
+  audioTracks       Json?
+  viewCount         Int      @default(0)
+  movieId           String?
+  movie             Movie?   @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  tvShowId          String?
+  tvShow            TVShow?  @relation(fields: [tvShowId], references: [id], onDelete: Cascade)
+  episodeId         String?
+  episode           Episode? @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  createdBy         String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([movieId])
+  @@index([tvShowId])
+  @@index([episodeId])
+  @@index([status])
+}
+
+model WatchlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mediaType String   @default("movie")
+  mediaKey  String
+  movieId   String?
+  movie     Movie?   @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  tvShowId  String?
+  tvShow    TVShow?  @relation(fields: [tvShowId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, mediaKey])
+  @@index([userId, createdAt])
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mediaType String   @default("movie")
+  mediaKey  String
+  movieId   String?
+  movie     Movie?   @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  tvShowId  String?
+  tvShow    TVShow?  @relation(fields: [tvShowId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, mediaKey])
+  @@index([userId, createdAt])
+}
+
+model WatchHistory {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mediaType   String   @default("movie")
+  movieId     String?
+  movie       Movie?   @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  tvShowId    String?
+  tvShow      TVShow?  @relation(fields: [tvShowId], references: [id], onDelete: Cascade)
+  episodeId   String?
+  episode     Episode? @relation(fields: [episodeId], references: [id], onDelete: SetNull)
+  durationSec Float?
+  completed   Boolean  @default(false)
+  watchedAt   DateTime @default(now())
+
+  @@index([userId, watchedAt])
+}
+
+model PlaybackProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mediaType   String   @default("movie")
+  progressKey String
+  movieId     String?
+  movie       Movie?   @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  tvShowId    String?
+  tvShow      TVShow?  @relation(fields: [tvShowId], references: [id], onDelete: Cascade)
+  episodeId   String?
+  episode     Episode? @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  positionSec Float    @default(0)
+  durationSec Float?
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, progressKey])
+  @@index([userId, updatedAt])
+}
+
+model Featured {
+  id           String   @id @default(cuid())
+  tmdbId       Int
+  mediaType    String
+  title        String
+  overview     String?
+  posterPath   String?
+  backdropPath String?
+  badge        String?
+  priority     Int      @default(0)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  @@unique([tmdbId, mediaType])
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}

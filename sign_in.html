@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — SamCinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-auth-mode="login">
+    <header class="header">
+        <nav>
+            <div class="logo"><a href="main.html"><h1>SAMCINEMA</h1></a></div>
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="Movies.html">Movies</a></li>
+                <li><a href="Series.html">Series</a></li>
+                <li><input type="text" placeholder="I'm looking for..?"></li>
+                <li><a href="sign_in.html">Sign In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="auth-shell">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2 class="headings">Sign In</h2>
+                    <p>Access your watchlist, resume playback, and personalized picks.</p>
+                </div>
+
+                <div id="auth-alert" class="auth-alert" hidden role="alert"></div>
+
+                <a href="/api/auth/google" id="google-signin-btn" class="google-btn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                    </svg>
+                    <span id="google-btn-label">Continue with Google</span>
+                </a>
+                <span class="field-hint" id="google-hint" hidden></span>
+
+                <div class="auth-divider"><span>or sign in with password</span></div>
+
+                <form id="login-form" novalidate>
+                    <div class="auth-field">
+                        <label for="username">Email or Username</label>
+                        <input type="text" id="username" name="username" required autocomplete="username" placeholder="you@example.com or username">
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="password">Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter your password">
+                            <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Show password">Show</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="login-submit-btn" class="auth-submit-btn">Sign In</button>
+                </form>
+
+                <div class="auth-footer-links">
+                    New to SamCinema?
+                    <a href="create new acount.html" id="switch-to-register">Create an account</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <h1>Why Join SamCinema?</h1>
+            <div class="features">
+                <div class="feature-item">
+                    <h3>Ad-Free Discovery</h3>
+                    <p>Explore live TMDB movies, trailers, and verified regional streaming platforms cleanly.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Create Watchlists</h3>
+                    <p>Save your favorite movies and series to watch later across any device.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Continue Watching</h3>
+                    <p>Resume authorized HLS streams right where you left off.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SamCinema</h3>
+                <p>Your favorite destination for movies and series. Stream anytime, anywhere.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="main.html">Home</a></li>
+                    <li><a href="Movies.html">Movies</a></li>
+                    <li><a href="Series.html">Series</a></li>
+                    <li><a href="sign_in.html">Sign In</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@samcinema.com</p>
+                <p>Phone: +91 7588544510</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SamCinema | Designed by Sanyam</p>
+        </div>
+    </footer>
+
+    <script src="public/js/api.js"></script>
+    <script src="public/js/ui.js"></script>
+    <script src="public/js/pages/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search — SamCinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <nav>
+            <div class="logo"><a href="main.html"><h1>SAMCINEMA</h1></a></div>
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="Movies.html">Movies</a></li>
+                <li><a href="Series.html">Series</a></li>
+                <li><input type="text" placeholder="I'm looking for..?"></li>
+                <li><a href="sign_in.html">Sign In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <div id="search-auth-gate"></div>
+        <div id="search-content" hidden>
+        <h2 style="margin-left:0;">Search Movies, Series &amp; Actors</h2>
+
+        <div class="panel-card">
+            <form id="search-page-form" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <input type="search" id="search-page-input" class="text-input" style="flex:1;min-width:240px;" placeholder="Type movie, TV series, or actor name..." required minlength="2">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+            <div id="search-suggestions-strip" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"></div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+                <div class="category-tabs" id="search-type-tabs">
+                    <button type="button" class="tab-btn active" data-type="all">All</button>
+                    <button type="button" class="tab-btn" data-type="movie">Movies</button>
+                    <button type="button" class="tab-btn" data-type="tv">TV Series</button>
+                    <button type="button" class="tab-btn" data-type="person">Actors / People</button>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <select id="search-genre-filter" class="select-input" aria-label="Filter by genre">
+                        <option value="">All Genres</option>
+                    </select>
+                    <select id="search-year-filter" class="select-input" aria-label="Filter by release year">
+                        <option value="">All Years</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <p id="search-status-line" style="color:var(--text-secondary);margin:0 0 12px;"></p>
+        <div class="movie-box" id="search-results-grid" style="margin:0;"></div>
+
+        <div class="pagination-bar">
+            <button type="button" class="btn btn-secondary" id="search-prev">&larr; Previous</button>
+            <span id="search-page-label" style="color:var(--text-secondary);font-size:14px;">Page 1 of 1</span>
+            <button type="button" class="btn btn-secondary" id="search-next">Next &rarr;</button>
+        </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SamCinema</h3>
+                <p>Your favorite destination for movies and series. Stream anytime, anywhere.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="main.html">Home</a></li>
+                    <li><a href="Movies.html">Movies</a></li>
+                    <li><a href="Series.html">Series</a></li>
+                    <li><a href="watchlist.html">Watchlist</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@samcinema.com</p>
+                <p>Phone: +91 7588544510</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SamCinema | Designed by Sanyam</p>
+        </div>
+    </footer>
+
+    <script src="public/js/api.js"></script>
+    <script src="public/js/ui.js"></script>
+    <script src="public/js/pages/search.js"></script>
+</body>
+</html>
